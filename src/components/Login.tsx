@@ -7,7 +7,6 @@ export default function Login({ onLogin, appName }: { onLogin: () => void; appNa
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [isSignUp, setIsSignUp] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,37 +16,13 @@ export default function Login({ onLogin, appName }: { onLogin: () => void; appNa
     setErrorMsg('');
     
     try {
-      if (isSignUp) {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-        });
-        
-        if (error) throw error;
-        
-        // Auto-create a seller profile for this single-tenant app
-        if (data.user) {
-          const { error: sellerError } = await supabase.from('sellers').insert({
-            user_id: data.user.id,
-            store_name: 'My Store',
-            store_slug: 'my-store-' + Date.now(),
-            status: 'active'
-          });
-          if (sellerError && sellerError.code !== '42P01') {
-            console.error("Failed to create store profile", sellerError);
-          }
-        }
-        
-        onLogin();
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        
-        if (error) throw error;
-        onLogin();
-      }
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      
+      if (error) throw error;
+      onLogin();
     } catch (err: any) {
       setErrorMsg(err.message);
     } finally {
@@ -62,8 +37,8 @@ export default function Login({ onLogin, appName }: { onLogin: () => void; appNa
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-white shadow-lg">
             <Lock size={24} />
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{isSignUp ? 'Create Account' : 'Admin Login'}</h1>
-          <p className="mt-2 text-sm text-gray-500">{isSignUp ? 'Get started with' : 'Sign in to manage'} {appName}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Admin Login</h1>
+          <p className="mt-2 text-sm text-gray-500">Sign in to manage {appName}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -104,19 +79,8 @@ export default function Login({ onLogin, appName }: { onLogin: () => void; appNa
             disabled={loading}
             className="mt-2 w-full rounded-full bg-black px-4 py-3 text-sm font-medium text-white transition-transform active:scale-[0.98] hover:bg-gray-800 disabled:opacity-50"
           >
-            {loading ? (isSignUp ? 'Creating...' : 'Signing In...') : (isSignUp ? 'Sign Up' : 'Sign In')}
+            {loading ? 'Signing In...' : 'Sign In'}
           </button>
-
-          <div className="pt-2 text-center text-sm text-gray-500">
-            {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
-            <button 
-              type="button" 
-              onClick={() => setIsSignUp(!isSignUp)} 
-              className="text-black hover:underline font-medium"
-            >
-              {isSignUp ? 'Sign in' : 'Sign up'}
-            </button>
-          </div>
         </form>
       </div>
     </div>

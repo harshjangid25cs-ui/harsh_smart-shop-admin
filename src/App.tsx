@@ -86,25 +86,23 @@ export default function App() {
     return <div className="flex min-h-screen items-center justify-center bg-[#F5F5F7] text-gray-500">Loading...</div>;
   }
 
+  if (!isAdminLoggedIn) {
+    return (
+      <Routes>
+        <Route path="/checkout" element={<CheckoutDemo />} />
+        <Route path="*" element={<Login onLogin={() => setIsAdminLoggedIn(true)} appName={appName + " Admin"} />} />
+      </Routes>
+    );
+  }
+
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/admin" replace />} />
       <Route path="/checkout" element={<CheckoutDemo />} />
-      <Route 
-        path="/admin/login" 
-        element={
-          isAdminLoggedIn 
-            ? <Navigate to="/admin" replace /> 
-            : <Login onLogin={() => setIsAdminLoggedIn(true)} appName={appName + " Admin"} />
-        } 
-      />
+      <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
       <Route 
         path="/admin" 
-        element={
-          isAdminLoggedIn 
-            ? <AdminLayout appName={appName} onLogout={handleLogout} /> 
-            : <Navigate to="/admin/login" replace />
-        } 
+        element={<AdminLayout appName={appName} onLogout={handleLogout} />} 
       >
         <Route index element={<Dashboard />} />
         
