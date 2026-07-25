@@ -40,7 +40,8 @@ USING (is_active = true AND stock > 0);
 CREATE POLICY "Admin full control" 
 ON products FOR ALL 
 TO authenticated 
-USING (true);
+USING (true)
+WITH CHECK (true);
 
 -- Enable replication for realtime
 ALTER PUBLICATION supabase_realtime ADD TABLE products;

@@ -109,15 +109,24 @@ export default function AddProduct() {
       images: formData.images,
     };
 
+    console.log("Saving product with payload:", payload);
+
     try {
       if (isEditing) {
-        await supabase.from('products').update(payload).eq('id', editId);
+        console.log("Updating existing product...");
+        const response = await supabase.from('products').update(payload).eq('id', editId);
+        console.log("Update response:", response);
+        if (response.error) throw response.error;
       } else {
-        await supabase.from('products').insert(payload);
+        console.log("Inserting new product...");
+        const response = await supabase.from('products').insert(payload);
+        console.log("Insert response:", response);
+        if (response.error) throw response.error;
       }
+      alert('Product saved successfully!');
       navigate('/admin/products');
     } catch (err: any) {
-      console.error(err);
+      console.error('Supabase Error:', err);
       alert('Error saving product: ' + err.message);
     } finally {
       setLoading(false);
