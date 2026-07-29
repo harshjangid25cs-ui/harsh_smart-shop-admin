@@ -1,0 +1,8 @@
+{
+  "name": "COD Admin Dashboard",
+  "description": "A modern SaaS admin dashboard for managing Cash-on-Delivery orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
