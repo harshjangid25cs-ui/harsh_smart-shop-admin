@@ -79,7 +79,7 @@ export default function InventoryAlerts() {
                   </td>
                 </tr>
               ) : (
-                products.map((product) => (
+                products.map((product: any) => (
                   <tr key={product.id} className="hover:bg-gray-50/30 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
@@ -98,9 +98,9 @@ export default function InventoryAlerts() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <AlertTriangle size={16} className={product.stock === 0 ? "text-red-500" : "text-amber-500"} />
-                        <span className={`font-medium ${product.stock === 0 ? "text-red-600" : "text-amber-600"}`}>
-                          {product.stock} left
+                        <AlertTriangle size={16} className={(product.stock ?? product.stock_quantity) === 0 ? "text-red-500" : "text-amber-500"} />
+                        <span className={`font-medium ${(product.stock ?? product.stock_quantity) === 0 ? "text-red-600" : "text-amber-600"}`}>
+                          {product.stock ?? product.stock_quantity ?? 0} left
                         </span>
                       </div>
                     </td>
@@ -109,7 +109,7 @@ export default function InventoryAlerts() {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <button
-                        onClick={() => handleUpdateStock(product.id, product.stock)}
+                        onClick={() => handleUpdateStock(product.id, product.stock ?? product.stock_quantity ?? 0)}
                         className="rounded-full bg-gray-100 px-4 py-1.5 text-xs font-medium text-gray-900 hover:bg-gray-200 transition-colors"
                       >
                         Update Stock
